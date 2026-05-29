@@ -1,0 +1,776 @@
+// cover some element-ui styles
+
+.el-breadcrumb__inner,
+.el-breadcrumb__inner a {
+  font-weight: 400 !important;
+}
+
+.el-upload {
+  input[type="file"] {
+    display: none !important;
+  }
+}
+
+.el-upload__input {
+  display: none;
+}
+
+.cell {
+  .el-tag {
+    margin-right: 0px;
+  }
+}
+
+.small-padding {
+  .cell {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
+.fixed-width {
+  .el-button--mini {
+    padding: 7px 10px;
+    width: 60px;
+  }
+}
+
+.status-col {
+  .cell {
+    padding: 0 10px;
+    text-align: center;
+
+    .el-tag {
+      margin-right: 0px;
+    }
+  }
+}
+
+// to fixed https://github.com/ElemeFE/element/issues/2461
+.el-dialog {
+  transform: none;
+  left: 0;
+  position: relative;
+  margin: 0 auto;
+}
+
+// refine element ui upload
+.upload-container {
+  .el-upload {
+    width: 100%;
+
+    .el-upload-dragger {
+      width: 100%;
+      height: 200px;
+    }
+  }
+}
+
+// dropdown
+.el-dropdown-menu {
+  a {
+    display: block
+  }
+}
+
+// fix date-picker ui bug in filter-item
+.el-range-editor.el-input__inner {
+  display: inline-flex !important;
+}
+
+// to fix el-date-picker css style
+.el-range-separator {
+  box-sizing: content-box;
+}
+
+.el-menu--collapse
+  > div
+  > .el-submenu
+  > .el-submenu__title
+  .el-submenu__icon-arrow {
+  display: none;
+}
+
+.el-dropdown .el-dropdown-link{
+  color: var(--el-color-primary) !important;
+}
+
+
+// ============================================================
+// Element Plus 视觉规范适配
+// ============================================================
+
+// === 表格 ===
+.el-table {
+  width: 100% !important;
+
+  /* 没有设宽度的列自动撑开 */
+  .el-table__cell:not(.is-hidden) {
+    min-width: 0;
+  }
+  --el-table-border-color: #E5E6EB;
+  --el-table-header-bg-color: #F7F8FA;
+  --el-table-row-hover-bg-color: #F5F7FA;
+  --el-table-header-text-color: #4E5969;
+  --el-table-text-color: #1D2129;
+  font-size: 13px;
+  border-radius: 0;
+  overflow: visible;
+
+  th.el-table__cell {
+    font-weight: 600;
+    font-size: 13px;
+    color: #4E5969;
+    background-color: #F7F8FA !important;
+  }
+
+  td.el-table__cell {
+    border-bottom-color: #E5E6EB;
+    color: #1D2129;
+  }
+
+  /* 彻底去除表格底部/左侧多余边线 */
+  &::before, &::after,
+  .el-table__inner-wrapper::before, .el-table__inner-wrapper::after,
+  .el-table__border-left-patch, .el-table__border-bottom-patch {
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    background: transparent !important;
+  }
+
+  /* fixed列底部也可能有线 */
+  .el-table-fixed-column--left::after,
+  .el-table-fixed-column--right::after {
+    box-shadow: none !important;
+  }
+
+  /* 最后一行 td 去掉下边线 */
+  tbody tr:last-child td.el-table__cell {
+    border-bottom: none !important;
+  }
+}
+
+// === 按钮 === 视觉规范V7
+// Primary 实心按钮 — 排除 link/text 类型
+.el-button.el-button--primary:not(.is-link):not(.is-text) {
+  --el-button-text-color: #FFFFFF;
+  --el-button-bg-color: #0066FF;
+  --el-button-border-color: #0066FF;
+  --el-button-hover-text-color: #FFFFFF;
+  --el-button-hover-bg-color: #0052D6;
+  --el-button-hover-border-color: #0052D6;
+  --el-button-active-text-color: #FFFFFF;
+  --el-button-active-bg-color: #0047B8;
+  --el-button-active-border-color: #0047B8;
+  --el-button-disabled-text-color: #C9CDD4;
+  --el-button-disabled-bg-color: #F5F7FA;
+  --el-button-disabled-border-color: #E5E6EB;
+  background-color: #0066FF !important;
+  color: #FFFFFF !important;
+  border-color: #0066FF !important;
+  border-radius: 8px !important;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 22px;
+  box-shadow: none;
+  transition: all 0.25s;
+
+  > span, .el-icon { color: #FFFFFF !important; }
+
+  &:hover, &:focus {
+    background-color: #0052D6 !important;
+    color: #FFFFFF !important;
+    border-color: #0052D6 !important;
+    > span { color: #FFFFFF !important; }
+  }
+
+  &:active {
+    background-color: #0047B8 !important;
+    color: #FFFFFF !important;
+    border-color: #0047B8 !important;
+  }
+
+  &.is-disabled, &.is-disabled:hover {
+    background-color: #F5F7FA !important;
+    color: #C9CDD4 !important;
+    border-color: #E5E6EB !important;
+    cursor: not-allowed;
+    box-shadow: none;
+    > span { color: #C9CDD4 !important; }
+  }
+}
+
+// Link / Text 按钮 — 无背景无边框，纯文字链接
+.el-button.is-link,
+.el-button.is-text,
+.el-button--text,
+.el-button--link,
+.el-button.el-button--primary.is-link,
+.el-button.el-button--primary.is-text {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 4px 8px !important;
+  color: #0066FF !important;
+  font-size: 13px;
+  font-weight: 500;
+
+  > span { color: #0066FF !important; }
+  .el-icon { color: #0066FF !important; }
+
+  &:hover, &:focus {
+    color: #0052D6 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    > span { color: #0052D6 !important; }
+  }
+}
+
+// Danger link — 删除按钮使用语义红色
+.el-button.el-button--danger.is-link,
+.el-button.el-button--danger.is-text {
+  color: #F53F3F !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  > span { color: #F53F3F !important; }
+}
+
+// Danger 实心按钮
+.el-button.el-button--danger:not(.is-link):not(.is-text) {
+  --el-button-text-color: #FFFFFF;
+  --el-button-bg-color: #F53F3F;
+  --el-button-border-color: #F53F3F;
+  --el-button-hover-bg-color: #e03636;
+  --el-button-hover-border-color: #e03636;
+  --el-button-hover-text-color: #FFFFFF;
+  color: #FFFFFF !important;
+  background-color: #F53F3F !important;
+  border-color: #F53F3F !important;
+  border-radius: 8px !important;
+  > span, .el-icon { color: #FFFFFF !important; }
+}
+
+// Success 实心按钮
+.el-button.el-button--success:not(.is-link):not(.is-text) {
+  --el-button-text-color: #FFFFFF;
+  --el-button-bg-color: #00B42A;
+  color: #FFFFFF !important;
+  background-color: #00B42A !important;
+  border-color: #00B42A !important;
+  border-radius: 8px !important;
+  > span, .el-icon { color: #FFFFFF !important; }
+}
+
+// Warning 实心按钮
+.el-button.el-button--warning:not(.is-link):not(.is-text) {
+  --el-button-text-color: #FFFFFF;
+  --el-button-bg-color: #FF7D00;
+  color: #FFFFFF !important;
+  background-color: #FF7D00 !important;
+  border-color: #FF7D00 !important;
+  border-radius: 8px !important;
+  > span, .el-icon { color: #FFFFFF !important; }
+}
+
+// Info 实心按钮
+.el-button.el-button--info:not(.is-link):not(.is-text) {
+  --el-button-text-color: #FFFFFF;
+  --el-button-bg-color: #86909C;
+  color: #FFFFFF !important;
+  background-color: #86909C !important;
+  border-color: #86909C !important;
+  border-radius: 8px !important;
+  > span, .el-icon { color: #FFFFFF !important; }
+}
+
+// Default 次级按钮
+.el-button--default {
+  border-radius: 8px !important;
+  border-color: #E5E6EB !important;
+  color: #4E5969 !important;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s;
+  box-shadow: none;
+
+  &:hover, &:focus {
+    border-color: #0066FF !important;
+    color: #0066FF !important;
+    background: rgba(0, 102, 255, 0.04) !important;
+  }
+}
+
+// === 输入框 === 视觉规范V7: R8圆角
+.el-input__wrapper {
+  border-radius: 8px !important;
+  box-shadow: 0 0 0 1px #E5E6EB inset !important;
+  padding: 0 14px;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 0 0 1px #C9CDD4 inset !important;
+  }
+
+  &.is-focus {
+    box-shadow: 0 0 0 1px #0066FF inset, 0 0 0 3px rgba(0, 102, 255, 0.06) !important;
+  }
+}
+
+.el-input__inner {
+  font-size: 13px;
+  color: #1D2129;
+
+  &::placeholder {
+    color: #86909C;
+  }
+}
+
+.el-textarea__inner {
+  border-radius: 8px !important;
+  border: 1px solid #E5E6EB !important;
+  padding: 11px 14px !important;
+  font-size: 13px;
+  color: #1D2129;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: none !important;
+
+  &:hover {
+    border-color: #C9CDD4 !important;
+  }
+
+  &:focus {
+    border-color: #0066FF !important;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.06) !important;
+    outline: none;
+  }
+
+  &::placeholder {
+    color: #86909C;
+  }
+}
+
+// === 选择器 === 视觉规范V7: R8控件 / R12浮层
+.el-select {
+  .el-input__wrapper {
+    border-radius: 8px !important;
+  }
+}
+
+.el-select-dropdown {
+  border: 1px solid #E5E6EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 24px -6px rgba(0,0,0,0.06), 0 4px 8px -2px rgba(0,0,0,0.03) !important;
+  overflow: hidden;
+
+  .el-select-dropdown__item {
+    font-size: 13px;
+    color: #373C43;
+
+    &.is-selected,
+    &.selected {
+      color: #0066FF;
+      font-weight: 600;
+    }
+
+    &:hover,
+    &.is-hovering {
+      background: rgba(0, 102, 255, 0.04);
+    }
+  }
+}
+
+// === 日期选择器 ===
+.el-date-editor .el-range__icon,
+.el-date-editor .el-range-separator {
+  color: #86909C;
+}
+
+.el-picker__popper {
+  border: 1px solid #E5E6EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 24px -6px rgba(0,0,0,0.06), 0 4px 8px -2px rgba(0,0,0,0.03) !important;
+  overflow: hidden;
+}
+
+// === 对话框 === 视觉规范V7: R24顶层壳体 + L3阴影
+.el-dialog {
+  border-radius: 24px !important;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -12px rgba(0,0,0,0.1), 0 12px 16px -4px rgba(0,0,0,0.04) !important;
+
+  // 顶部色条 — 绝对定位紧贴顶部
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: #0066FF;
+    z-index: 1;
+  }
+
+
+  .el-dialog__header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #E5E6EB;
+
+    .el-dialog__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1D2129;
+    }
+
+    .el-dialog__headerbtn {
+      top: 18px;
+      right: 20px;
+
+      .el-dialog__close {
+        color: #86909C;
+        font-size: 16px;
+        transition: color 0.2s;
+
+        &:hover {
+          color: #1D2129;
+        }
+      }
+    }
+  }
+
+  .el-dialog__body {
+    padding: 24px 28px;
+    color: #373C43;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .el-dialog__footer {
+    padding: 12px 24px 20px;
+    border-top: 1px solid #E5E6EB;
+  }
+}
+
+// === 表单 ===
+.el-form-item__label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #4E5969 !important;
+  letter-spacing: 0.3px;
+}
+
+// === 标签 === 视觉规范V7: R4圆角
+.el-tag {
+  border-radius: 4px;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.el-tag--primary,
+  &:not([class*="el-tag--"]) {
+    color: #0066FF;
+    background: rgba(0, 102, 255, 0.06);
+  }
+
+  &.el-tag--success {
+    color: #00B42A;
+    background: rgba(0, 180, 42, 0.08);
+  }
+
+  &.el-tag--warning {
+    color: #FF7D00;
+    background: rgba(255, 125, 0, 0.08);
+  }
+
+  &.el-tag--danger {
+    color: #F53F3F;
+    background: rgba(245, 63, 63, 0.08);
+  }
+
+  &.el-tag--info {
+    color: #6B7280;
+    background: rgba(107, 114, 128, 0.06);
+  }
+}
+
+// === 分页 ===
+.el-pagination {
+  .el-pager li {
+    border-radius: 8px;
+    font-size: 13px;
+    color: #4E5969;
+    transition: all 0.2s;
+    min-width: 32px;
+    height: 32px;
+    line-height: 32px;
+
+    &:hover {
+      color: #0066FF;
+      background: rgba(0, 102, 255, 0.06);
+    }
+
+    &.is-active {
+      background: #0066FF !important;
+      color: #fff !important;
+      font-weight: 600;
+    }
+  }
+
+  button {
+    border-radius: 8px !important;
+    color: #4E5969;
+    transition: all 0.2s;
+
+    &:hover:not(:disabled) {
+      color: #0066FF;
+      background: rgba(0, 102, 255, 0.06) !important;
+    }
+  }
+
+  .el-pagination__total,
+  .el-pagination__jump {
+    font-size: 13px;
+    color: #6B7280;
+  }
+}
+
+// === Checkbox ===
+.el-checkbox {
+  .el-checkbox__label {
+    font-size: 13px;
+    color: #373C43;
+  }
+
+  .el-checkbox__inner {
+    border-radius: 4px;
+    border-color: #C9CDD4;
+    transition: all 0.2s;
+  }
+
+  &.is-checked .el-checkbox__inner {
+    background-color: #0066FF;
+    border-color: #0066FF;
+  }
+
+  &:hover .el-checkbox__inner {
+    border-color: #0066FF;
+  }
+}
+
+// === Radio ===
+.el-radio {
+  .el-radio__label {
+    font-size: 13px;
+    color: #373C43;
+  }
+
+  .el-radio__inner {
+    border-color: #C9CDD4;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: #0066FF;
+    }
+  }
+
+  &.is-checked .el-radio__inner {
+    background-color: #0066FF;
+    border-color: #0066FF;
+  }
+}
+
+// === 开关 ===
+.el-switch {
+  &.is-checked .el-switch__core {
+    background-color: #0066FF;
+    border-color: #0066FF;
+  }
+}
+
+// === 下拉菜单 === 视觉规范V7: R12浮层
+// 边框和阴影由外层 .el-dropdown__popper 控制，内层去掉避免双层
+.el-dropdown-menu {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  background: #FFFFFF !important;
+
+  .el-dropdown-menu__item {
+    font-size: 13px;
+    color: #373C43;
+    padding: 8px 16px;
+    transition: background 0.15s;
+    background: #FFFFFF !important;
+
+    &:hover,
+    &:focus {
+      background: #F7F8FA !important;
+      color: #0066FF;
+    }
+
+    &.is-disabled {
+      color: #C9CDD4;
+    }
+  }
+}
+
+// === 消息提示 (Message) ===
+.el-message {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 12px 24px -6px rgba(0,0,0,0.06), 0 4px 8px -2px rgba(0,0,0,0.03);
+  font-size: 13px;
+  padding: 12px 20px;
+}
+
+// === 通知 (Notification) ===
+.el-notification {
+  border-radius: 12px;
+  border: 1px solid #E5E6EB;
+  box-shadow: 0 12px 24px -6px rgba(0,0,0,0.06), 0 4px 8px -2px rgba(0,0,0,0.03);
+
+  .el-notification__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1D2129;
+  }
+
+  .el-notification__content {
+    font-size: 13px;
+    color: #6B7280;
+  }
+}
+
+// === 卡片 === 视觉规范V7: R16 + L1阴影 + 无过度动效
+.el-card {
+  border: 1px solid #E5E6EB !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+  transition: border-color 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    border-color: rgba(0, 102, 255, 0.15) !important;
+    box-shadow: 0 12px 24px -6px rgba(0,0,0,0.06) !important;
+  }
+}
+
+// === 树形组件 ===
+.el-tree {
+  font-size: 13px;
+  color: #373C43;
+
+  .el-tree-node__content {
+    border-radius: 8px;
+    transition: background 0.15s;
+
+    &:hover {
+      background: rgba(0, 102, 255, 0.04);
+    }
+  }
+
+  .el-tree-node.is-current > .el-tree-node__content {
+    background: rgba(0, 102, 255, 0.06);
+    color: #0066FF;
+    font-weight: 600;
+  }
+}
+
+// === 面包屑 ===
+.el-breadcrumb {
+  font-size: 13px;
+
+  .el-breadcrumb__inner {
+    color: #6B7280;
+
+    &.is-link,
+    a {
+      color: #4E5969;
+      font-weight: 500;
+
+      &:hover {
+        color: #0066FF;
+      }
+    }
+  }
+
+  .el-breadcrumb__separator {
+    color: #C9CDD4;
+  }
+
+  .el-breadcrumb__item:last-child .el-breadcrumb__inner {
+    color: #1D2129;
+    font-weight: 600;
+  }
+}
+
+// === 步骤条 ===
+.el-step__title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.el-step__icon.is-text {
+  border-radius: 50%;
+}
+
+.el-step.is-finish .el-step__icon {
+  background: #0066FF;
+  border-color: #0066FF;
+  color: #fff;
+}
+
+// === Tooltip ===
+.el-tooltip__popper {
+  border-radius: 12px !important;
+  font-size: 12px !important;
+  padding: 6px 10px !important;
+}
+
+// === 全局按钮颜色兜底 — 排除 link/text ===
+.el-button.el-button--primary:not(.is-link):not(.is-text) {
+  color: #FFFFFF !important;
+  > span, .el-icon, i { color: inherit !important; }
+}
+
+// === Popper 全局样式 — 消除弹窗外层多余圆角/箭头 ===
+.el-popper {
+  border-radius: 12px !important;
+  overflow: hidden;
+
+  .el-popper__arrow {
+    display: none !important;
+  }
+}
+
+.el-dropdown__popper {
+  border-radius: 12px !important;
+  border: 1px solid #E5E6EB !important;
+  box-shadow: 0 12px 24px -6px rgba(0,0,0,0.06), 0 4px 8px -2px rgba(0,0,0,0.03) !important;
+  overflow: hidden;
+  background: #FFFFFF !important;
+
+  .el-popper__arrow {
+    display: none !important;
+  }
+}
+
+// === 加载遮罩 ===
+.el-loading-mask {
+  border-radius: inherit;
+}
+
+// === 空状态 ===
+.el-empty {
+  padding: 32px 0;
+
+  .el-empty__description p {
+    font-size: 13px;
+    color: #86909C;
+  }
+}

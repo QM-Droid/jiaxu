@@ -1,0 +1,48 @@
+// 视觉规范V7 色彩系统
+$blue: #0066FF;
+$light-blue: #0052D6;
+// 语义色 — 与母版SKELETON.color.semantic对齐
+$red: #F53F3F;       // Semantic.error
+$green: #00B42A;     // Semantic.success
+$yellow: #FF7D00;    // Semantic.warning
+
+// 侧边栏 - 浅色主题
+$base-menu-color: rgba(0, 0, 0, 0.55);
+$base-menu-color-active: #0066FF;
+$base-menu-background: #ffffff;
+$base-logo-title-color: #1D2129;
+
+$base-menu-light-color: rgba(0, 0, 0, 0.55);
+$base-menu-light-background: #ffffff;
+$base-logo-light-title-color: #1D2129;
+
+$base-sub-menu-background: #F7F8FA;
+$base-sub-menu-hover: rgba(0, 102, 255, 0.06);
+
+$--color-primary: #0066FF;
+$--color-success: #00B42A;  // 视觉规范V7
+$--color-warning: #FF7D00;  // 视觉规范V7
+$--color-danger: #F53F3F;   // 视觉规范V7
+$--color-info: #86909C;
+
+$base-sidebar-width: 220px;
+
+// the :export directive is the magic sauce for webpack
+// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+:export {
+  menuColor: $base-menu-color;
+  menuLightColor: $base-menu-light-color;
+  menuColorActive: $base-menu-color-active;
+  menuBackground: $base-menu-background;
+  menuLightBackground: $base-menu-light-background;
+  subMenuBackground: $base-sub-menu-background;
+  subMenuHover: $base-sub-menu-hover;
+  sideBarWidth: $base-sidebar-width;
+  logoTitleColor: $base-logo-title-color;
+  logoLightTitleColor: $base-logo-light-title-color;
+  primaryColor: $--color-primary;
+  successColor: $--color-success;
+  dangerColor: $--color-danger;
+  infoColor: $--color-info;
+  warningColor: $--color-warning;
+}

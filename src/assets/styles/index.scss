@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap');
+
+@import './variables.module.scss';
+@import './mixin.scss';
+@import './transition.scss';
+@import './element-ui.scss';
+@import './sidebar.scss';
+@import './btn.scss';
+@import './ruoyi.scss';
+
+:root {
+  /* Element Plus 主色覆盖 — 确保按钮白色文字 */
+  --el-color-primary: #0066FF;
+  --el-color-primary-light-3: #4d94ff;
+  --el-color-primary-light-5: #80b3ff;
+  --el-color-primary-light-7: #b3d1ff;
+  --el-color-primary-light-8: #cce0ff;
+  --el-color-primary-light-9: #e6f0ff;
+  --el-color-primary-dark-2: #0052cc;
+  --el-color-white: #FFFFFF;
+  --el-color-success: #00B42A;
+  --el-color-warning: #FF7D00;
+  --el-color-danger: #F53F3F;
+  --el-color-info: #86909C;
+  --blue: #0066FF;
+  --blue-hover: #0052D6;
+  --blue-light: rgba(0,102,255,0.06);
+  --blue-soft: #F0F5FF;
+  --white: #FFFFFF;
+  --gray-50: #F7F8FA;
+  --gray-100: #F2F3F5;
+  --gray-200: #E5E6EB;
+  --gray-300: #C9CDD4;
+  --gray-400: #86909C;
+  --gray-500: #6B7280;
+  --gray-600: #4E5969;
+  --gray-700: #373C43;
+  --gray-800: #272A30;
+  --gray-900: #1D2129;
+  /* 视觉规范V7 圆角序列: R4/R8/R12/R16/R24 */
+  --radius-r4: 4px;
+  --radius-r8: 8px;
+  --radius-r12: 12px;
+  --radius-r16: 16px;
+  --radius-r24: 24px;
+  /* 兼容旧变量名 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --font-cn: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: 'DM Sans', sans-serif;
+
+  /* 语义状态色 — 视觉规范V7 母版对齐 */
+  --status-primary: #0066FF;
+  --status-primary-bg: rgba(0,102,255,0.08);
+  --status-danger: #F53F3F;
+  --status-danger-bg: rgba(245,63,63,0.08);
+  --status-warning: #FF7D00;
+  --status-warning-bg: rgba(255,125,0,0.08);
+  --status-success: #00B42A;
+  --status-success-bg: rgba(0,180,42,0.08);
+
+  /* 部门专属色板 — 视觉规范 2.4 */
+  /* 平台核心 */
+  --dept-platform: #2563EB;
+  --dept-platform-light: rgba(37,99,235,0.06);
+  --dept-platform-grad: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  /* 技术研发 */
+  --dept-tech: #4F46E5;
+  --dept-tech-light: rgba(79,70,229,0.06);
+  --dept-tech-grad: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+  /* 工业制造 */
+  --dept-mfg: #1D4ED8;
+  --dept-mfg-light: rgba(29,78,216,0.06);
+  --dept-mfg-grad: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  /* 质量检测 */
+  --dept-qa: #059669;
+  --dept-qa-light: rgba(5,150,105,0.06);
+  --dept-qa-grad: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+  /* 运维支撑 */
+  --dept-ops: #6366F1;
+  --dept-ops-light: rgba(99,102,241,0.06);
+  --dept-ops-grad: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+  /* 商务运营 */
+  --dept-biz: #0891B2;
+  --dept-biz-light: rgba(8,145,178,0.06);
+  --dept-biz-grad: linear-gradient(135deg, #ECFEFF, #CFFAFE);
+  /* 人文行政 */
+  --dept-hr: #7C3AED;
+  --dept-hr-light: rgba(124,58,237,0.06);
+  --dept-hr-grad: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+  /* 财务管理 */
+  --dept-fin: #D97706;
+  --dept-fin-light: rgba(217,119,6,0.06);
+  --dept-fin-grad: linear-gradient(135deg, #FFF7ED, #FED7AA);
+
+  /* 项目标识色 — 用于项目列表中不同项目的视觉区分 */
+  --project-color-1: #2563EB;
+  --project-color-2: #4F46E5;
+  --project-color-3: #059669;
+  --project-color-4: #0891B2;
+  --project-color-5: #7C3AED;
+  --project-color-6: #D97706;
+  --project-color-7: #F53F3F;
+  --project-color-8: #1D4ED8;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--gray-900);
+  background: var(--white);
+}
+
+label {
+  font-weight: 600;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+ul, li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.no-padding {
+  padding: 0px !important;
+}
+
+.padding-content {
+  padding: 4px 0;
+}
+
+a:focus,
+a:active {
+  outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+div:focus {
+  outline: none;
+}
+
+.fr {
+  float: right;
+}
+
+.fl {
+  float: left;
+}
+
+.pr-5 {
+  padding-right: 5px;
+}
+
+.pl-5 {
+  padding-left: 5px;
+}
+
+.block {
+  display: block;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.inlineBlock {
+  display: block;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: " ";
+    clear: both;
+    height: 0;
+  }
+}
+
+.cur-point {
+  cursor: pointer;
+}
+
+aside {
+  background: var(--gray-50);
+  padding: 8px 24px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-sm);
+  display: block;
+  line-height: 32px;
+  font-size: 14px;
+  font-family: var(--font-cn);
+  color: var(--gray-700);
+
+  a {
+    color: var(--blue);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--blue-hover);
+    }
+  }
+}
+
+//main-container全局样式
+.app-container {
+  padding: 20px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.components-container {
+  margin: 30px 50px;
+  position: relative;
+}
+
+.pagination-container {
+  margin-top: 30px;
+}
+
+.text-center {
+  text-align: center
+}
+
+.sub-navbar {
+  height: 50px;
+  line-height: 50px;
+  position: relative;
+  width: 100%;
+  text-align: right;
+  padding-right: 20px;
+  transition: 600ms ease position;
+  background: #0066FF;
+
+  .subtitle {
+    font-size: 20px;
+    color: #fff;
+  }
+
+  &.draft {
+    background: var(--gray-300);
+  }
+
+  &.deleted {
+    background: var(--gray-300);
+  }
+}
+
+.link-type,
+.link-type:focus {
+  color: var(--blue);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--blue-hover);
+  }
+}
+
+.filter-container {
+  padding-bottom: 10px;
+
+  .filter-item {
+    display: inline-block;
+    vertical-align: middle;
+    margin-bottom: 10px;
+  }
+}
+
+
+.form-select {
+  width: 100%;
+}
+
+.qj-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-900);
+  padding: 8px 0;
+  margin: 20px 0 16px;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background-color: var(--blue);
+    border-radius: var(--radius-r4);
+    flex-shrink: 0;
+  }
+
+  /* 右侧操作按钮（如新增图标）自动推到右边 */
+  .el-icon, .cur-point {
+    margin-left: auto;
+  }
+}
+
+.hide-boder {
+  .el-input__wrapper, .el-textarea__inner {
+    background-color: transparent;
+    resize: none;
+  }
+}
+
+.w130 {
+  width: 130px!important;
+}
+
+.step-table {
+  text-align: center;
+  border-color: var(--gray-300);
+  border-collapse: collapse;
+
+  .disabled {
+    background: var(--gray-100);
+    cursor: not-allowed;
+  }
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background-color: var(--gray-50);
+    box-shadow: 0 1px 0 var(--gray-200);
+  }
+
+  th {
+    padding: 10px 5px;
+    font-size: 13px;
+    color: var(--gray-600);
+    font-weight: 600;
+  }
+
+  td {
+    padding: 3px;
+    font-size: 12px;
+  }
+
+  .el-input__inner, .el-textarea__inner {
+    font-size: 12px;
+  }
+}
+
+.text-l {
+  text-align: left;
+}
+
+.upload-btn {
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.table-pic {
+  text-align: left;
+  .el-upload--picture-card {
+    --el-upload-picture-card-size: 80px;
+  }
+  .el-upload-list--picture-card {
+    --el-upload-list-picture-card-size: 80px;
+  }
+}
+
+.w200 {
+  width: 200px;
+}
