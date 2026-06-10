@@ -20,6 +20,36 @@
         </td>
       </tr>
       <tr>
+        <td>晶圆 ID</td>
+        <td>
+          <el-input v-model="formData.waferId" placeholder="如 G2305036AL3" />
+        </td>
+      </tr>
+      <tr>
+        <td>芯片号(Die)</td>
+        <td>
+          <el-input v-model="formData.dieId" placeholder="如 M3(可空)" />
+        </td>
+      </tr>
+      <tr>
+        <td>测试日期</td>
+        <td>
+          <el-date-picker
+            v-model="formData.testDate"
+            type="datetime"
+            value-format="YYYY-MM-DD HH:mm:ss"
+            placeholder="选择测试日期"
+            style="width: 100%"
+          />
+        </td>
+      </tr>
+      <tr>
+        <td>工艺/测试条件</td>
+        <td>
+          <el-input v-model="formData.processCondition" placeholder="如 标准工艺(可空)" />
+        </td>
+      </tr>
+      <tr>
         <td>积分时间/GPOL</td>
         <td>
           <el-input v-model="formData.jfsjParam"></el-input>
@@ -254,6 +284,45 @@
         </td>
       </tr>
       <tr>
+        <td>评级</td>
+        <td>
+          <el-select clearable v-model="formData.rating" placeholder="请选择">
+            <el-option
+              v-for="dict in flat_test_rating"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
+            />
+          </el-select>
+        </td>
+      </tr>
+      <tr>
+        <td>状态</td>
+        <td>
+          <el-select clearable v-model="formData.status" placeholder="请选择">
+            <el-option
+              v-for="dict in flat_test_status"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
+            />
+          </el-select>
+        </td>
+      </tr>
+      <tr>
+        <td>缺陷描述/备注</td>
+        <td>
+          <el-input
+            type="textarea"
+            v-model="formData.notes"
+            :rows="3"
+            :maxlength="1000"
+            show-word-limit
+            placeholder="例:有一条坏线 / 大于7*7盲元簇 / 区域盲元集中"
+          />
+        </td>
+      </tr>
+      <tr>
         <td>盲元图</td>
         <td>
           <ImageUpload
@@ -347,6 +416,11 @@
 
 <script setup>
 import { getDataByExcel } from '@/api/bus/chip'
+
+const { proxy } = getCurrentInstance()
+const { flat_test_rating, flat_test_status } = toRefs(
+  proxy.useDict('flat_test_rating', 'flat_test_status')
+)
 
 const props = defineProps({
   modelValue: {
